@@ -1,0 +1,10 @@
+{
+  "height": 10,
+  "width": 15,
+  "propagationProbability": 0.55,
+  "initialFires": [
+    { "row": 5, "col": 7 },
+    { "row": 2, "col": 3 }
+  ],
+  "seed": null
+}

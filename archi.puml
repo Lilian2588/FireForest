@@ -1,0 +1,89 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+enum CellState {
+  TREE
+  BURNING
+  ASH
+}
+
+class Position {
+  - row: int
+  - col: int
+  + Position(row: int, col: int)
+  + neighbors(height: int, width: int): List<Position>
+  + equals(obj: Object): boolean
+  + hashCode(): int
+}
+
+class SimulationConfig {
+  + height: int
+  + width: int
+  + propagationProbability: double
+  + initialFires: List<Position>
+  + seed: Long [0..1]
+  + validate(): void
+}
+
+class Forest {
+  - height: int
+  - width: int
+  - grid: Map<Position, CellState>
+  - burningCells: Set<Position>
+  + Forest(config: SimulationConfig)
+  + isInBounds(pos: Position): boolean
+  + getState(pos: Position): CellState
+  + ignite(pos: Position): void
+  + extinguish(pos: Position): void
+  + getBurningCells(): Set<Position>
+  + getCopyOfGrid(): Map<Position, CellState>
+}
+
+class SimulationEngine {
+  - forest: Forest
+  - config: SimulationConfig
+  - randomGen: RandomGenerator
+  - currentStep: int
+  + SimulationEngine(config: SimulationConfig, randomGen: RandomGenerator)
+  + step(): void
+  + run(observer: SimulationObserver): void
+  + isFinished(): boolean
+  + getCurrentStep(): int
+  + getForest(): Forest
+}
+
+interface RandomGenerator {
+  + shouldPropagate(probability: double): boolean
+}
+
+class DefaultRandomGenerator {
+  - random: Random
+  + shouldPropagate(probability: double): boolean
+}
+
+interface SimulationObserver {
+  + onStep(step: int, forest: Forest): void
+  + onFinished(totalSteps: int, forest: Forest): void
+}
+
+class ConsoleRenderer {
+  + onStep(step: int, forest: Forest): void
+  + onFinished(totalSteps: int, forest: Forest): void
+  - drawGrid(forest: Forest): void
+}
+
+' Relations
+Forest --> CellState : uses
+Forest --> Position : contains
+SimulationConfig --> Position : initialFires 
+
+SimulationEngine *-- Forest
+SimulationEngine --> SimulationConfig
+SimulationEngine --> RandomGenerator
+SimulationEngine ..> SimulationObserver : notifies
+
+DefaultRandomGenerator ..|> RandomGenerator
+ConsoleRenderer ..|> SimulationObserver
+@enduml
