@@ -6,7 +6,6 @@ import domain.Position;
 import domain.ports.SimulationObserver;
 
 import java.io.PrintStream;
-import java.util.Locale;
 
 public class ConsoleRenderer implements SimulationObserver {
     private final PrintStream out;
@@ -39,17 +38,6 @@ public class ConsoleRenderer implements SimulationObserver {
 
     @Override
     public void onFinished(int totalSteps, Forest forest) {
-        int burntCells = 0;
-        for (int row = 0; row < forest.getHeight(); row++) {
-            for (int col = 0; col < forest.getWidth(); col++) {
-                if (forest.getState(new Position(row, col)) == CellState.ASH) {
-                    burntCells++;
-                }
-            }
-        }
-        int totalCells = forest.getHeight() * forest.getWidth();
-        double percentage = totalCells == 0 ? 0 : burntCells * 100.0 / totalCells;
-        out.printf(Locale.ROOT, "Bilan : %d etapes, %d cases brulees (%.2f%%)%n",
-                totalSteps, burntCells, percentage);
+        out.println(SimulationSummary.format(totalSteps, forest));
     }
 }

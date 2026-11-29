@@ -1,7 +1,6 @@
 package infrastructure;
 
 import domain.CellState;
-import domain.Forest;
 import domain.Position;
 import domain.SimulationConfig;
 import org.junit.jupiter.api.Test;
@@ -49,18 +48,6 @@ public class GuiSimulationSupportTest {
                 GuiSimulationSupport.colorFor(CellState.BURNING));
         assertEquals(new Color(110, 110, 110),
                 GuiSimulationSupport.colorFor(CellState.ASH));
-    }
-
-    @Test
-    void formatsBurnedCellSummary() {
-        Forest forest = new Forest(2, 2);
-        forest.ignite(new Position(0, 0));
-        forest.ignite(new Position(1, 1));
-        forest.extinguish(new Position(0, 0));
-
-        assertEquals(1, GuiSimulationSupport.countBurnedCells(forest));
-        assertEquals("Bilan : 2 etapes, 1 cases brulees (25.00%)",
-                GuiSimulationSupport.formatSummary(2, forest));
     }
 
     @Test

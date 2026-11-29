@@ -31,8 +31,9 @@ L'application s'articule autour de trois couches :
 | **`ConsoleRenderer`** | Adapter | Implémente `SimulationObserver` pour afficher la grille en console (ex. `.` arbre, `F` feu, `#` cendre) et un bilan final (nombre d'étapes, pourcentage brûlé). | 
 | **`ConfigLoader`** | Adapter | Charge `parametersConfig.json` dans un `SimulationConfig` et peut enregistrer une configuration dans ce fichier. |
 | **`FireForestFrame`** | Adapter graphique | Construit l'écran Swing de configuration, affiche la grille et pilote les commandes de simulation. |
-| **`GuiSimulationSupport`** | Support GUI | Valide et convertit les champs saisis, associe une couleur à chaque état et calcule le bilan final. |
+| **`GuiSimulationSupport`** | Support GUI | Valide et convertit les champs saisis et associe une couleur à chaque état. |
 | **`SimulationControls`** | Support GUI | Représente l'état des commandes graphiques : `READY`, `RUNNING`, `PAUSED` ou `FINISHED`. |
+| **`SimulationSummary`** | Support d'infrastructure | Calcule les statistiques de fin et formate le même bilan pour la CLI et l'interface graphique. |
 
 ## 3. Stack Technique
 

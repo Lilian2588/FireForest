@@ -6,6 +6,8 @@ import infrastructure.DefaultRandomGenerator;
 import infrastructure.FireForestFrame;
 
 import javax.swing.SwingUtilities;
+import java.io.IOException;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -21,13 +23,11 @@ public class Main {
 
             DefaultRandomGenerator random = new DefaultRandomGenerator(config.seed());
             ConsoleRenderer renderer = new ConsoleRenderer();
-            SimulationEngine engine = new SimulationEngine(
-                    config,
-                    random,
-                    java.util.List.of(renderer));
+            SimulationEngine engine = new SimulationEngine(config, random, List.of(renderer));
             engine.run();
-        } catch (Exception exception) {
+        } catch (IOException | IllegalArgumentException exception) {
             System.err.println("Impossible de lancer la simulation : " + exception.getMessage());
+            System.exit(1);
         }
     }
 }

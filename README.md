@@ -24,7 +24,7 @@ La forêt est représentée par une grille de dimensions $h \times l$ où chaque
 
 ## Fonctionnalités
 
-* **Paramétrage externe :** dimensions de la grille, foyers initiaux et probabilité de propagation chargés depuis un fichier `config.json`.
+* **Paramétrage externe :** dimensions de la grille, foyers initiaux et probabilité de propagation chargés depuis un fichier `parametersConfig.json`.
 * **Validation des entrées :** vérification automatique de la cohérence des paramètres au démarrage (dimensions positives, probabilité valide, coordonnées dans les bornes).
 * **Reproductibilité optionnelle :** prise en charge d'une `seed` aléatoire facultative pour rejouer exactement le même scénario.
 * **Affichage CLI & Statistiques :** suivi visuel de la forêt étape par étape dans le terminal et résumé final (nombre total d'étapes, nombre de cases brûlées, pourcentage de la forêt touché).
@@ -70,10 +70,10 @@ mvn package
 java -jar target/fireforest-1.0-SNAPSHOT.jar --gui
 
 # Simulation console avec le fichier par défaut
-java -cp target/classes Main
+java -jar target/fireforest-1.0-SNAPSHOT.jar
 
 # Simulation console avec un fichier personnalisé
-java -cp target/classes Main chemin/vers/config.json
+java -jar target/fireforest-1.0-SNAPSHOT.jar chemin/vers/config.json
 ```
 
 ### Lancer les tests

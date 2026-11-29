@@ -32,7 +32,6 @@ public class FireForestFrame extends JFrame {
     private final JPanel gridPanel = new JPanel();
     private SimulationEngine engine;
     private Timer timer;
-    private boolean finished;
     private final SimulationControls controls = new SimulationControls();
 
     public FireForestFrame() {
@@ -105,15 +104,11 @@ public class FireForestFrame extends JFrame {
         if (timer != null && timer.isRunning()) {
             return;
         }
-        if (engine == null || finished) {
+        if (engine == null || controls.getState() == SimulationControls.State.FINISHED) {
             startNewSimulation();
             return;
         }
-        if (timer == null) {
-            configureTimer(GuiSimulationSupport.validateTimeStep(timeStepField.getText()));
-        } else {
-            configureTimer(GuiSimulationSupport.validateTimeStep(timeStepField.getText()));
-        }
+        configureTimer(GuiSimulationSupport.validateTimeStep(timeStepField.getText()));
         timer.start();
         controls.start();
         statusLabel.setText("Simulation en cours");
@@ -131,7 +126,6 @@ public class FireForestFrame extends JFrame {
             configLoader.save(config);
             RandomGenerator random = new DefaultRandomGenerator(config.seed());
             engine = new SimulationEngine(config, random);
-            finished = false;
             render(engine.getForest());
             configureTimer(timeStep);
             timer.start();
@@ -156,9 +150,8 @@ public class FireForestFrame extends JFrame {
             statusLabel.setText("Etape " + engine.getCurrentStep());
             if (engine.isFinished()) {
                 timer.stop();
-                finished = true;
                 controls.finish();
-                statusLabel.setText(GuiSimulationSupport.formatSummary(
+                statusLabel.setText(SimulationSummary.format(
                         engine.getCurrentStep(), engine.getForest()));
             }
         });
@@ -179,7 +172,6 @@ public class FireForestFrame extends JFrame {
             timer.stop();
         }
         engine = null;
-        finished = false;
         controls.reset();
         gridPanel.removeAll();
         gridPanel.revalidate();
