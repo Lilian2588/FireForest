@@ -9,9 +9,9 @@ Ce document définit les étapes de développement pour construire la simulation
 - [x] Créer `Forest` (Gestion de la grille et maintien du `Set<Position>` des `burningCells`).
 
 ## Phase 2 : Moteur de Simulation
-- [ ] Définir l'interface `RandomGenerator` et `SimulationObserver` (Ports).
-- [ ] Implémenter `SimulationEngine` avec la logique de mise à jour synchrone.
-- [ ] Implémenter des tests unitaires pour `SimulationEngine` (avec mocks pour le random).
+- [x] Définir l'interface `RandomGenerator` et `SimulationObserver` (Ports).
+- [x] Implémenter `SimulationEngine` avec la logique de mise à jour synchrone.
+- [x] Implémenter des tests unitaires pour `SimulationEngine` (avec mocks pour le random).
 
 ## Phase 3 : Infrastructure & Assemblage
 - [ ] Créer `ConfigLoader` pour parser `parametersConfig.json`.

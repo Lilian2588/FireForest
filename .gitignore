@@ -1,1 +1,12 @@
 docs/questions.md
+/target/
+lib
+*.class
+*.log
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
