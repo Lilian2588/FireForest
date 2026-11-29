@@ -14,10 +14,10 @@ Ce document définit les étapes de développement pour construire la simulation
 - [x] Implémenter des tests unitaires pour `SimulationEngine` (avec mocks pour le random).
 
 ## Phase 3 : Infrastructure & Assemblage
-- [ ] Créer `ConfigLoader` pour parser `parametersConfig.json`.
-- [ ] Créer `DefaultRandomGenerator` (implémentation réelle).
-- [ ] Créer `ConsoleRenderer` (affichage simple des étapes).
-- [ ] Créer `Main` pour orchestrer l'injection de dépendances et le lancement.
+- [x] Créer `ConfigLoader` pour parser `parametersConfig.json`.
+- [x] Créer `DefaultRandomGenerator` (implémentation réelle).
+- [x] Créer `ConsoleRenderer` (affichage simple des étapes).
+- [x] Créer `Main` pour orchestrer l'injection de dépendances et le lancement.
 
 ## Phase 4 : Finalisation & Tests
 - [ ] Vérifier les scénarios limites (feu dans un coin, grille 1x1, aucune propagation).
