@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ConfigLoaderTest {
@@ -58,5 +59,24 @@ public class ConfigLoaderTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> new ConfigLoader().load(configFile));
+    }
+
+    @Test
+    void savesConfigurationWithoutTimeStep() throws Exception {
+        Path configFile = tempDir.resolve("saved.json");
+        SimulationConfig config = new SimulationConfig(
+                3,
+                4,
+                0.75,
+                List.of(new Position(1, 2)),
+                123L);
+
+        new ConfigLoader().save(config, configFile);
+
+        SimulationConfig loaded = new ConfigLoader().load(configFile);
+        assertEquals(config, loaded);
+        String json = Files.readString(configFile, StandardCharsets.UTF_8);
+        assertFalse(json.contains("timeStep"));
+        assertFalse(json.contains("timestep"));
     }
 }
