@@ -46,6 +46,26 @@ public class ConfigLoader {
         }
     }
 
+    public void save(SimulationConfig config) throws IOException {
+        save(config, DEFAULT_PATH);
+    }
+
+    public void save(SimulationConfig config, String filePath) throws IOException {
+        save(config, Path.of(filePath));
+    }
+
+    public void save(SimulationConfig config, Path filePath) throws IOException {
+        ConfigDto dto = new ConfigDto();
+        dto.height = config.height();
+        dto.width = config.width();
+        dto.propagationProbability = config.propagationProbability();
+        dto.initialFires = config.initialFires().stream()
+                .map(PositionDto::new)
+                .toList();
+        dto.seed = config.seed();
+        Files.writeString(filePath, gson.toJson(dto), StandardCharsets.UTF_8);
+    }
+
     private static class ConfigDto {
         private int height;
         private int width;
@@ -57,5 +77,13 @@ public class ConfigLoader {
     private static class PositionDto {
         private int row;
         private int col;
+
+        private PositionDto() {
+        }
+
+        private PositionDto(Position position) {
+            row = position.row();
+            col = position.col();
+        }
     }
 }

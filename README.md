@@ -33,7 +33,7 @@ La forêt est représentée par une grille de dimensions $h \times l$ où chaque
 
 ## Configuration
 
-Les paramètres de la simulation sont stockés dans `config/config.json` :
+Les paramètres de la simulation sont stockés dans `parametersConfig.json` :
 
 ```json
 {
@@ -65,17 +65,21 @@ Les paramètres de la simulation sont stockés dans `config/config.json` :
 ### Lancer la simulation
 
 ```bash
-# Avec le fichier de configuration par défaut
-<commande-execution>
+# Interface graphique
+mvn package
+java -jar target/fireforest-1.0-SNAPSHOT.jar --gui
 
-# Avec un fichier de configuration personnalisé
-<commande-execution> config/mon_scenario.json
+# Simulation console avec le fichier par défaut
+java -cp target/classes Main
+
+# Simulation console avec un fichier personnalisé
+java -cp target/classes Main chemin/vers/config.json
 ```
 
 ### Lancer les tests
 
 ```bash
-<commande-tests>
+mvn test
 ```
 
 ---

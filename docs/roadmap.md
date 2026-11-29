@@ -24,13 +24,13 @@ Ce document définit les étapes de développement pour construire la simulation
 - [x] Afficher le bilan final (statistiques).
 
 ## Phase 5 : Interface graphique
-- [ ] Choisir et intégrer une bibliothèque GUI compatible avec le projet Java (par exemple JavaFX), en conservant la séparation domaine / infrastructure.
-- [ ] Ajouter dans l'interface un réglage `timeStep` (délai entre deux étapes, en millisecondes), modifiable pour la simulation en cours et validé par le GUI ; ce réglage reste propre à l'interface et n'est pas ajouté à `parametersConfig.json` ni à `SimulationConfig`.
-- [ ] Créer un écran de configuration permettant de modifier la hauteur, la largeur, la probabilité de propagation, les foyers initiaux et la seed avant de lancer une simulation, en chargeant et sauvegardant ces paramètres via `parametersConfig.json`.
-- [ ] Valider les paramètres saisis dans l'interface et afficher clairement les erreurs avant le lancement.
-- [ ] Créer un rendu graphique de la grille qui distingue visuellement les arbres, les cases en feu et les cendres.
-- [ ] Afficher la progression de la simulation en temps réel, en respectant le timestep réglé dans le GUI et sans bloquer le fil d'exécution de l'interface.
-- [ ] Ajouter les commandes nécessaires pour démarrer, mettre en pause et réinitialiser la simulation.
-- [ ] Afficher en fin de simulation un bilan équivalent à celui de la CLI : nombre d'étapes, nombre de cases brûlées et pourcentage de la forêt touché (ex. `Bilan : 2 etapes, 2 cases brulees (50.00%)`).
-- [ ] Ajouter des tests pour la configuration du timestep, le rendu des états, les commandes de simulation et le calcul du bilan.
-- [ ] Mettre à jour le README avec les instructions de configuration et de lancement de l'interface graphique.
+- [x] Choisir et intégrer une bibliothèque GUI compatible avec le projet Java (par exemple JavaFX), en conservant la séparation domaine / infrastructure.
+- [x] Ajouter dans l'interface un réglage `timeStep` (délai entre deux étapes, en millisecondes), modifiable pour la simulation en cours et validé par le GUI ; ce réglage reste propre à l'interface et n'est pas ajouté à `parametersConfig.json` ni à `SimulationConfig`.
+- [x] Créer un écran de configuration permettant de modifier la hauteur, la largeur, la probabilité de propagation, les foyers initiaux et la seed avant de lancer une simulation, en chargeant et sauvegardant ces paramètres via `parametersConfig.json`.
+- [x] Valider les paramètres saisis dans l'interface et afficher clairement les erreurs avant le lancement.
+- [x] Créer un rendu graphique de la grille qui distingue visuellement les arbres, les cases en feu et les cendres.
+- [x] Afficher la progression de la simulation en temps réel, en respectant le timestep réglé dans le GUI et sans bloquer le fil d'exécution de l'interface.
+- [x] Ajouter les commandes nécessaires pour démarrer, mettre en pause et réinitialiser la simulation.
+- [x] Afficher en fin de simulation un bilan équivalent à celui de la CLI : nombre d'étapes, nombre de cases brûlées et pourcentage de la forêt touché (ex. `Bilan : 2 etapes, 2 cases brulees (50.00%)`).
+- [x] Ajouter des tests pour la configuration du timestep, le rendu des états, les commandes de simulation et le calcul du bilan.
+- [x] Mettre à jour le README avec les instructions de configuration et de lancement de l'interface graphique.

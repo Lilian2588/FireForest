@@ -1,10 +1,1 @@
-{
-  "height": 2,
-  "width": 2,
-  "propagationProbability": 0.4,
-  "initialFires": [
-    { "row": 0, "col": 0 },
-    { "row": 0, "col": 0 }
-  ],
-  "seed": null
-}
+{"height":20,"width":25,"propagationProbability":0.1057,"initialFires":[{"row":0,"col":0},{"row":0,"col":9},{"row":4,"col":0},{"row":4,"col":9}]}

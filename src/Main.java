@@ -3,9 +3,16 @@ import domain.SimulationEngine;
 import infrastructure.ConfigLoader;
 import infrastructure.ConsoleRenderer;
 import infrastructure.DefaultRandomGenerator;
+import infrastructure.FireForestFrame;
+
+import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("--gui")) {
+            SwingUtilities.invokeLater(() -> new FireForestFrame().setVisible(true));
+            return;
+        }
         try {
             ConfigLoader configLoader = new ConfigLoader();
             SimulationConfig config = args.length == 0
