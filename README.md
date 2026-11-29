@@ -92,7 +92,7 @@ L'application repose sur une **architecture hexagonale simplifiée (Ports & Adap
 * **Inversion de dépendance** : abstraction du générateur aléatoire permettant d'écrire des tests unitaires 100 % déterministes.
 * **Pattern Observer** : découplage entre le calcul de la simulation et son rendu en console.
 
-Pour le détail complet de l'architecture, des composants, du diagramme de conception et des choix d'implémentation, consulter la documentation dédiée : **[Récapitulatif Technique](./recapTechnique.md)**.
+Pour le détail complet de l'architecture, des composants, du diagramme de conception et des choix d'implémentation, consulter la documentation dédiée : **[Récapitulatif Technique](./docs/recap_technique.md)**.
 
 ---
 
