@@ -59,6 +59,24 @@ public class SimulationEngineTest {
     }
 
     @Test
+    void propagatesFromACornerWithoutCrossingGridBounds() {
+        Forest forest = new Forest(3, 3);
+        SimulationConfig config = new SimulationConfig(
+                3, 3, 1.0, List.of(new Position(0, 0)), null);
+        RandomGenerator random = probability -> true;
+        SimulationEngine engine = new SimulationEngine(forest, config, random);
+
+        engine.step();
+
+        assertEquals(CellState.ASH, forest.getState(new Position(0, 0)));
+        assertEquals(CellState.BURNING, forest.getState(new Position(0, 1)));
+        assertEquals(CellState.BURNING, forest.getState(new Position(1, 0)));
+        assertEquals(2, forest.getBurningCells().size());
+        assertFalse(forest.getBurningCells().contains(new Position(-1, 0)));
+        assertFalse(forest.getBurningCells().contains(new Position(0, -1)));
+    }
+
+    @Test
     void runNotifiesObserverOfInitialStepsAndCompletion() {
         Forest forest = new Forest(3, 3);
         SimulationConfig config = new SimulationConfig(

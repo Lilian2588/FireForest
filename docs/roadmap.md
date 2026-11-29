@@ -20,5 +20,5 @@ Ce document définit les étapes de développement pour construire la simulation
 - [x] Créer `Main` pour orchestrer l'injection de dépendances et le lancement.
 
 ## Phase 4 : Finalisation & Tests
-- [ ] Vérifier les scénarios limites (feu dans un coin, grille 1x1, aucune propagation).
-- [ ] Afficher le bilan final (statistiques).
+- [x] Vérifier les scénarios limites (feu dans un coin, grille 1x1, aucune propagation).
+- [x] Afficher le bilan final (statistiques).
