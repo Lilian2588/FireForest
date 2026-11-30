@@ -1,7 +1,6 @@
 package infrastructure;
 
 import domain.CellState;
-import domain.Forest;
 import domain.Position;
 import domain.SimulationConfig;
 
@@ -43,14 +42,6 @@ public final class GuiSimulationSupport {
         }
 
         List<Position> initialFires = parseInitialFires(initialFiresText);
-        for (Position position : initialFires) {
-            if (position.row() < 0 || position.row() >= height
-                    || position.col() < 0 || position.col() >= width) {
-                throw new IllegalArgumentException(
-                        "Le foyer (" + position.row() + ", " + position.col()
-                                + ") est hors de la grille.");
-            }
-        }
 
         Long seed = null;
         if (!seedText.trim().isEmpty()) {
@@ -106,26 +97,5 @@ public final class GuiSimulationSupport {
             case BURNING -> new Color(220, 40, 40);
             case ASH -> new Color(110, 110, 110);
         };
-    }
-
-    public static int countBurnedCells(Forest forest) {
-        int count = 0;
-        for (int row = 0; row < forest.getHeight(); row++) {
-            for (int col = 0; col < forest.getWidth(); col++) {
-                if (forest.getState(new Position(row, col)) == CellState.ASH) {
-                    count++;
-                }
-            }
-        }
-        return count;
-    }
-
-    public static String formatSummary(int steps, Forest forest) {
-        int burntCells = countBurnedCells(forest);
-        int totalCells = forest.getHeight() * forest.getWidth();
-        double percentage = totalCells == 0 ? 0 : burntCells * 100.0 / totalCells;
-        return String.format(java.util.Locale.ROOT,
-                "Bilan : %d etapes, %d cases brulees (%.2f%%)",
-                steps, burntCells, percentage);
     }
 }

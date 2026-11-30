@@ -1,6 +1,6 @@
 # Simulation de Propagation d'un Feu de Forêt
 
-Simulation console de la propagation d'un incendie au sein d'une forêt modélisée sous forme de grille 2D. Ce projet implémente un automate cellulaire stochastique à temps discret, entièrement paramétrable via un fichier de configuration externe.
+Simulation console de la propagation d'un incendie au sein d'une forêt modélisée sous forme de grille 2D. Ce projet implémente un automate cellulaire stochastique à temps discret, entièrement paramétrable via un fichier de configuration externe (ou via l'interface graphique).
 
 ---
 
@@ -24,7 +24,7 @@ La forêt est représentée par une grille de dimensions $h \times l$ où chaque
 
 ## Fonctionnalités
 
-* **Paramétrage externe :** dimensions de la grille, foyers initiaux et probabilité de propagation chargés depuis un fichier `config.json`.
+* **Paramétrage externe :** dimensions de la grille, foyers initiaux et probabilité de propagation chargés depuis un fichier `parametersConfig.json`.
 * **Validation des entrées :** vérification automatique de la cohérence des paramètres au démarrage (dimensions positives, probabilité valide, coordonnées dans les bornes).
 * **Reproductibilité optionnelle :** prise en charge d'une `seed` aléatoire facultative pour rejouer exactement le même scénario.
 * **Affichage CLI & Statistiques :** suivi visuel de la forêt étape par étape dans le terminal et résumé final (nombre total d'étapes, nombre de cases brûlées, pourcentage de la forêt touché).
@@ -60,8 +60,6 @@ Les paramètres de la simulation sont stockés dans `parametersConfig.json` :
 
 ## Utilisation
 
-*(Adapter les commandes ci-dessous selon la stack choisie)*
-
 ### Lancer la simulation
 
 ```bash
@@ -70,10 +68,7 @@ mvn package
 java -jar target/fireforest-1.0-SNAPSHOT.jar --gui
 
 # Simulation console avec le fichier par défaut
-java -cp target/classes Main
-
-# Simulation console avec un fichier personnalisé
-java -cp target/classes Main chemin/vers/config.json
+java -jar target/fireforest-1.0-SNAPSHOT.jar
 ```
 
 ### Lancer les tests
@@ -93,13 +88,3 @@ L'application repose sur une **architecture hexagonale simplifiée (Ports & Adap
 * **Pattern Observer** : découplage entre le calcul de la simulation et son rendu en console.
 
 Pour le détail complet de l'architecture, des composants, du diagramme de conception et des choix d'implémentation, consulter la documentation dédiée : **[Récapitulatif Technique](./docs/recap_technique.md)**.
-
----
-
-## Pistes d'évolution
-
-Grâce au découplage du moteur, plusieurs extensions peuvent être ajoutées facilement sans remettre en cause la structure existante :
-
-* **Vent :** probabilité de propagation pondérée selon la direction (Nord, Sud, Est, Ouest).
-* **Types de terrain :** ajout d'états dans `CellState` (ex. rivière infranchissable, végétation humide nécessitant 2 tours pour s'enflammer).
-* **Interface graphique :** ajout d'un nouvel adapter implémentant `SimulationObserver` (interface web ou desktop) sans modifier le moteur métier.
