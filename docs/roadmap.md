@@ -34,3 +34,6 @@ Ce document définit les étapes de développement pour construire la simulation
 - [x] Afficher en fin de simulation un bilan équivalent à celui de la CLI : nombre d'étapes, nombre de cases brûlées et pourcentage de la forêt touché (ex. `Bilan : 2 etapes, 2 cases brulees (50.00%)`).
 - [x] Ajouter des tests pour la configuration du timestep, le rendu des états, les commandes de simulation et le calcul du bilan.
 - [x] Mettre à jour le README avec les instructions de configuration et de lancement de l'interface graphique.
+
+## Phase 6 : Amélioration de l'interface graphique 
+- [] Ajout d'une fenetre dans le moteur graphique qui permet de faire un certains nombres d'expériences genre 1000 et traces le graphique de ratio de brulés, intact selon la proba de propagation du feu
