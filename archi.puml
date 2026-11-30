@@ -1,89 +1,163 @@
 @startuml
+title Architecture FireForest
+
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam linetype ortho
+skinparam packageStyle rectangle
 
-enum CellState {
-  TREE
-  BURNING
-  ASH
+package domain {
+  enum CellState {
+    TREE
+    BURNING
+    ASH
+  }
+
+  class Position <<record>> {
+    + row: int
+    + col: int
+    + neighbors(height: int, width: int): List<Position>
+  }
+
+  class SimulationConfig <<record>> {
+    + height: int
+    + width: int
+    + propagationProbability: double
+    + initialFires: List<Position>
+    + seed: Long
+  }
+
+  class Forest {
+    - height: int
+    - width: int
+    - grid: CellState[][] 
+    - burningCells: Set<Position>
+    + Forest(height: int, width: int)
+    + ignite(pos: Position): void
+    + extinguish(pos: Position): void
+    + getState(pos: Position): CellState
+    + getBurningCells(): Set<Position>
+    + getHeight(): int
+    + getWidth(): int
+  }
+
+  class SimulationEngine {
+    - forest: Forest
+    - config: SimulationConfig
+    - random: RandomGenerator
+    - observers: List<SimulationObserver>
+    - currentStep: int
+    + SimulationEngine(forest: Forest, config: SimulationConfig, random: RandomGenerator, observers: List<SimulationObserver>)
+    + SimulationEngine(config: SimulationConfig, random: RandomGenerator)
+    + step(): void
+    + run(): void
+    + run(observer: SimulationObserver): void
+    + isFinished(): boolean
+    + getCurrentStep(): int
+    + getForest(): Forest
+  }
+
+  package ports {
+    interface RandomGenerator {
+      + shouldPropagate(probability: double): boolean
+    }
+
+    interface SimulationObserver {
+      + onStep(stepNumber: int, forest: Forest): void
+      + onFinished(totalSteps: int, forest: Forest): void
+    }
+  }
+
+  Forest *-- CellState : grid
+  Forest *-- Position : burningCells
+  SimulationConfig *-- Position : initialFires
+  SimulationEngine *-- Forest
+  SimulationEngine --> SimulationConfig
+  SimulationEngine --> RandomGenerator
+  SimulationEngine o-- SimulationObserver
+  SimulationEngine ..> CellState
 }
 
-class Position {
-  - row: int
-  - col: int
-  + Position(row: int, col: int)
-  + neighbors(height: int, width: int): List<Position>
-  + equals(obj: Object): boolean
-  + hashCode(): int
+package infrastructure {
+  class DefaultRandomGenerator {
+    - random: Random
+    + DefaultRandomGenerator()
+    + DefaultRandomGenerator(seed: Long)
+    + shouldPropagate(probability: double): boolean
+  }
+
+  class ConsoleRenderer {
+    - out: PrintStream
+    + ConsoleRenderer()
+    + ConsoleRenderer(out: PrintStream)
+    + onStep(stepNumber: int, forest: Forest): void
+    + onFinished(totalSteps: int, forest: Forest): void
+  }
+
+  class ConfigLoader {
+    + load(): SimulationConfig
+    + load(filePath: String): SimulationConfig
+    + save(config: SimulationConfig): void
+  }
+
+  class SimulationSummary <<utility>> {
+    + countBurnedCells(forest: Forest): int
+    + format(steps: int, forest: Forest): String
+  }
+
+  class SimulationControls {
+    - state: State
+    + getState(): State
+    + start(): void
+    + pause(): void
+    + reset(): void
+    + finish(): void
+  }
+
+  enum State {
+    READY
+    RUNNING
+    PAUSED
+    FINISHED
+  }
+
+  class GuiSimulationSupport <<utility>> {
+    + validateTimeStep(text: String): int
+    + createConfig(...): SimulationConfig
+    + parseInitialFires(text: String): List<Position>
+    + colorFor(state: CellState): Color
+  }
+
+  class FireForestFrame {
+    - engine: SimulationEngine
+    - timer: Timer
+    - controls: SimulationControls
+    + FireForestFrame()
+  }
+
+  class Main {
+    + main(args: String[]): void
+  }
+
+  DefaultRandomGenerator ..|> RandomGenerator
+  ConsoleRenderer ..|> SimulationObserver
+  ConfigLoader ..> SimulationConfig
+  FireForestFrame *-- SimulationControls
+  FireForestFrame --> SimulationEngine
+  FireForestFrame --> ConfigLoader
+  FireForestFrame --> GuiSimulationSupport
+  FireForestFrame ..> DefaultRandomGenerator
+  FireForestFrame ..> SimulationSummary
+  ConsoleRenderer ..> SimulationSummary
+  Main ..> ConfigLoader
+  Main ..> ConsoleRenderer
+  Main ..> DefaultRandomGenerator
+  Main ..> SimulationEngine
+  Main ..> FireForestFrame
+  SimulationControls *-- State
+  GuiSimulationSupport ..> CellState
+  GuiSimulationSupport ..> Position
+  GuiSimulationSupport ..> SimulationConfig
 }
 
-class SimulationConfig {
-  + height: int
-  + width: int
-  + propagationProbability: double
-  + initialFires: List<Position>
-  + seed: Long [0..1]
-  + validate(): void
-}
-
-class Forest {
-  - height: int
-  - width: int
-  - grid: Map<Position, CellState>
-  - burningCells: Set<Position>
-  + Forest(config: SimulationConfig)
-  + isInBounds(pos: Position): boolean
-  + getState(pos: Position): CellState
-  + ignite(pos: Position): void
-  + extinguish(pos: Position): void
-  + getBurningCells(): Set<Position>
-  + getCopyOfGrid(): Map<Position, CellState>
-}
-
-class SimulationEngine {
-  - forest: Forest
-  - config: SimulationConfig
-  - randomGen: RandomGenerator
-  - currentStep: int
-  + SimulationEngine(config: SimulationConfig, randomGen: RandomGenerator)
-  + step(): void
-  + run(observer: SimulationObserver): void
-  + isFinished(): boolean
-  + getCurrentStep(): int
-  + getForest(): Forest
-}
-
-interface RandomGenerator {
-  + shouldPropagate(probability: double): boolean
-}
-
-class DefaultRandomGenerator {
-  - random: Random
-  + shouldPropagate(probability: double): boolean
-}
-
-interface SimulationObserver {
-  + onStep(step: int, forest: Forest): void
-  + onFinished(totalSteps: int, forest: Forest): void
-}
-
-class ConsoleRenderer {
-  + onStep(step: int, forest: Forest): void
-  + onFinished(totalSteps: int, forest: Forest): void
-  - drawGrid(forest: Forest): void
-}
-
-' Relations
-Forest --> CellState : uses
-Forest --> Position : contains
-SimulationConfig --> Position : initialFires 
-
-SimulationEngine *-- Forest
-SimulationEngine --> SimulationConfig
-SimulationEngine --> RandomGenerator
-SimulationEngine ..> SimulationObserver : notifies
-
-DefaultRandomGenerator ..|> RandomGenerator
-ConsoleRenderer ..|> SimulationObserver
 @enduml

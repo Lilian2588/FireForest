@@ -89,9 +89,6 @@ java -jar target/fireforest-1.0-SNAPSHOT.jar --gui
 # Lancer la simulation CLI avec la configuration par défaut
 java -jar target/fireforest-1.0-SNAPSHOT.jar
 
-# Lancer la CLI avec un fichier de configuration personnalisé
-java -jar target/fireforest-1.0-SNAPSHOT.jar chemin/vers/config.json
-
 # Exécuter uniquement les tests
 mvn test
 ```

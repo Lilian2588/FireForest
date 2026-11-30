@@ -1,6 +1,6 @@
 # Simulation de Propagation d'un Feu de Forêt
 
-Simulation console de la propagation d'un incendie au sein d'une forêt modélisée sous forme de grille 2D. Ce projet implémente un automate cellulaire stochastique à temps discret, entièrement paramétrable via un fichier de configuration externe.
+Simulation console de la propagation d'un incendie au sein d'une forêt modélisée sous forme de grille 2D. Ce projet implémente un automate cellulaire stochastique à temps discret, entièrement paramétrable via un fichier de configuration externe (ou via l'interface graphique).
 
 ---
 
@@ -60,8 +60,6 @@ Les paramètres de la simulation sont stockés dans `parametersConfig.json` :
 
 ## Utilisation
 
-*(Adapter les commandes ci-dessous selon la stack choisie)*
-
 ### Lancer la simulation
 
 ```bash
@@ -71,9 +69,6 @@ java -jar target/fireforest-1.0-SNAPSHOT.jar --gui
 
 # Simulation console avec le fichier par défaut
 java -jar target/fireforest-1.0-SNAPSHOT.jar
-
-# Simulation console avec un fichier personnalisé
-java -jar target/fireforest-1.0-SNAPSHOT.jar chemin/vers/config.json
 ```
 
 ### Lancer les tests
@@ -93,13 +88,3 @@ L'application repose sur une **architecture hexagonale simplifiée (Ports & Adap
 * **Pattern Observer** : découplage entre le calcul de la simulation et son rendu en console.
 
 Pour le détail complet de l'architecture, des composants, du diagramme de conception et des choix d'implémentation, consulter la documentation dédiée : **[Récapitulatif Technique](./docs/recap_technique.md)**.
-
----
-
-## Pistes d'évolution
-
-Grâce au découplage du moteur, plusieurs extensions peuvent être ajoutées facilement sans remettre en cause la structure existante :
-
-* **Vent :** probabilité de propagation pondérée selon la direction (Nord, Sud, Est, Ouest).
-* **Types de terrain :** ajout d'états dans `CellState` (ex. rivière infranchissable, végétation humide nécessitant 2 tours pour s'enflammer).
-* **Interface graphique :** ajout d'un nouvel adapter implémentant `SimulationObserver` (interface web ou desktop) sans modifier le moteur métier.
