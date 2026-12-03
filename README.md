@@ -24,16 +24,17 @@ La forêt est représentée par une grille de dimensions $h \times l$ où chaque
 
 ## Fonctionnalités
 
-* **Paramétrage externe :** dimensions de la grille, foyers initiaux et probabilité de propagation chargés depuis un fichier `parametersConfig.json`.
+* **Paramétrage externe :** dimensions de la grille, foyers initiaux et probabilité de propagation chargés depuis `parametersConfig.json`, avec surcharge locale facultative dans `parametersConfig.local.json`.
 * **Validation des entrées :** vérification automatique de la cohérence des paramètres au démarrage (dimensions positives, probabilité valide, coordonnées dans les bornes).
 * **Reproductibilité optionnelle :** prise en charge d'une `seed` aléatoire facultative pour rejouer exactement le même scénario.
 * **Affichage CLI & Statistiques :** suivi visuel de la forêt étape par étape dans le terminal et résumé final (nombre total d'étapes, nombre de cases brûlées, pourcentage de la forêt touché).
+* **Experiences Monte-Carlo :** fenêtre graphique permettant de lancer jusqu'à 10 000 simulations sur une grille de probabilités et de comparer les ratios moyens de cases brûlées et intactes.
 
 ---
 
 ## Configuration
 
-Les paramètres de la simulation sont stockés dans `parametersConfig.json` :
+Les paramètres par défaut et la structure partagée sont stockés dans `parametersConfig.json` :
 
 ```json
 {
@@ -56,6 +57,8 @@ Les paramètres de la simulation sont stockés dans `parametersConfig.json` :
 | `initialFires` | Liste d'objets | Coordonnées `{ "row", "col" }` des cases en feu à $t = 0$. |
 | `seed` | Entier ou `null` | *(Optionnel)* Graine aléatoire pour rendre une exécution déterministe. |
 
+Pour personnaliser les valeurs sans modifier le fichier suivi par Git, créez `parametersConfig.local.json` à la racine du projet. Seuls les champs indiqués dans ce fichier remplacent les valeurs par défaut ; les champs absents continuent d'utiliser celles de `parametersConfig.json`. Ce fichier local est ignoré par Git et les modifications effectuées dans l'interface y sont sauvegardées.
+
 ---
 
 ## Utilisation
@@ -76,6 +79,10 @@ java -jar target/fireforest-1.0-SNAPSHOT.jar
 ```bash
 mvn test
 ```
+
+### Ouvrir les expériences graphiques
+
+Dans l'interface graphique, utilisez le bouton **Experiences**. Indiquez le nombre de simulations par probabilité et le nombre de points de probabilité (de 0 à 1), puis lancez le calcul. Les courbes rouge et verte représentent respectivement les proportions moyennes de cases brûlées et intactes.
 
 ---
 

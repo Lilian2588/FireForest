@@ -1,7 +1,10 @@
 package infrastructure;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import domain.Position;
 import domain.SimulationConfig;
 
@@ -12,11 +15,34 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class ConfigLoader {
-    private static final Path DEFAULT_PATH = Path.of("parametersConfig.json");
+    private static final String CONFIG_BASE_NAME = "parametersConfig";
+    private static final String CONFIG_EXTENSION = ".json";
+    private static final Path DEFAULT_PATH =
+            Path.of(CONFIG_BASE_NAME + CONFIG_EXTENSION);
+    private static final Path LOCAL_PATH =
+            Path.of(CONFIG_BASE_NAME + ".local" + CONFIG_EXTENSION);
     private final Gson gson = new Gson();
+    private final Path defaultPath;
+    private final Path localPath;
+
+    public ConfigLoader() {
+        this(DEFAULT_PATH, LOCAL_PATH);
+    }
+
+    ConfigLoader(Path defaultPath, Path localPath) {
+        this.defaultPath = defaultPath;
+        this.localPath = localPath;
+    }
 
     public SimulationConfig load() throws IOException {
-        return load(DEFAULT_PATH);
+        JsonObject defaults = parseJsonObject(
+                Files.readString(defaultPath, StandardCharsets.UTF_8));
+        if (Files.exists(localPath)) {
+            JsonObject local = parseJsonObject(
+                    Files.readString(localPath, StandardCharsets.UTF_8));
+            merge(defaults, local);
+        }
+        return parseConfig(gson.toJson(defaults));
     }
 
     public SimulationConfig load(String filePath) throws IOException {
@@ -25,6 +51,23 @@ public class ConfigLoader {
 
     public SimulationConfig load(Path filePath) throws IOException {
         String json = Files.readString(filePath, StandardCharsets.UTF_8);
+        return parseConfig(json);
+    }
+
+    private JsonObject parseJsonObject(String json) {
+        try {
+            JsonElement element = JsonParser.parseString(json);
+            if (!element.isJsonObject()) {
+                throw new IllegalArgumentException(
+                        "Invalid JSON configuration: expected an object");
+            }
+            return element.getAsJsonObject();
+        } catch (JsonParseException exception) {
+            throw new IllegalArgumentException("Invalid JSON configuration", exception);
+        }
+    }
+
+    private SimulationConfig parseConfig(String json) {
         try {
             ConfigDto dto = gson.fromJson(json, ConfigDto.class);
             if (dto == null) {
@@ -46,8 +89,21 @@ public class ConfigLoader {
         }
     }
 
+    private void merge(JsonObject defaults, JsonObject overrides) {
+        for (String key : overrides.keySet()) {
+            JsonElement override = overrides.get(key);
+            JsonElement defaultValue = defaults.get(key);
+            if (override.isJsonObject() && defaultValue != null
+                    && defaultValue.isJsonObject()) {
+                merge(defaultValue.getAsJsonObject(), override.getAsJsonObject());
+            } else {
+                defaults.add(key, override.deepCopy());
+            }
+        }
+    }
+
     public void save(SimulationConfig config) throws IOException {
-        save(config, DEFAULT_PATH);
+        save(config, localPath);
     }
 
     public void save(SimulationConfig config, String filePath) throws IOException {
