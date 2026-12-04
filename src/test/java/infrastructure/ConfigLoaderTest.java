@@ -79,4 +79,40 @@ public class ConfigLoaderTest {
         assertFalse(json.contains("timeStep"));
         assertFalse(json.contains("timestep"));
     }
+
+    @Test
+    void loadsLocalOverridesOnTopOfDefaultsAndSavesToLocalFile() throws Exception {
+        Path defaultsFile = tempDir.resolve("parametersConfig.json");
+        Path localFile = tempDir.resolve("parametersConfig.local.json");
+        String defaults = """
+                {
+                  "height": 4,
+                  "width": 5,
+                  "propagationProbability": 0.25,
+                  "initialFires": [{ "row": 1, "col": 2 }],
+                  "seed": 42
+                }
+                """;
+        Files.writeString(defaultsFile, defaults, StandardCharsets.UTF_8);
+        Files.writeString(localFile, """
+                {
+                  "height": 2,
+                  "propagationProbability": 0.5
+                }
+                """, StandardCharsets.UTF_8);
+
+        ConfigLoader loader = new ConfigLoader(defaultsFile, localFile);
+        SimulationConfig config = loader.load();
+
+        assertEquals(2, config.height());
+        assertEquals(5, config.width());
+        assertEquals(0.5, config.propagationProbability());
+        assertEquals(List.of(new Position(1, 2)), config.initialFires());
+        assertEquals(42L, config.seed());
+
+        loader.save(config);
+
+        assertEquals(defaults, Files.readString(defaultsFile, StandardCharsets.UTF_8));
+        assertEquals(config, loader.load());
+    }
 }

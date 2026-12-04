@@ -36,4 +36,4 @@ Ce document définit les étapes de développement pour construire la simulation
 - [x] Mettre à jour le README avec les instructions de configuration et de lancement de l'interface graphique.
 
 ## Phase 6 : Amélioration de l'interface graphique 
-- [] Ajout d'une fenetre dans le moteur graphique qui permet de faire un certains nombres d'expériences genre 1000 et traces le graphique de ratio de brulés, intact selon la proba de propagation du feu
+- [x] Ajout d'une fenetre dans le moteur graphique qui permet de faire un certains nombres d'expériences genre 1000 et traces le graphique de ratio de brulés, intact selon la proba de propagation du feu

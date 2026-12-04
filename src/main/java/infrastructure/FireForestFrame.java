@@ -89,15 +89,32 @@ public class FireForestFrame extends JFrame {
         JButton startButton = new JButton("Demarrer");
         JButton pauseButton = new JButton("Pause");
         JButton resetButton = new JButton("Reinitialiser");
+        JButton experimentButton = new JButton("Experiences");
         startButton.addActionListener(event -> startOrResume());
         pauseButton.addActionListener(event -> pause());
         resetButton.addActionListener(event -> reset());
+        experimentButton.addActionListener(event -> openExperimentWindow());
         buttons.add(startButton);
         buttons.add(pauseButton);
         buttons.add(resetButton);
+        buttons.add(experimentButton);
         panel.add(buttons, BorderLayout.WEST);
         panel.add(statusLabel, BorderLayout.CENTER);
         return panel;
+    }
+
+    private void openExperimentWindow() {
+        try {
+            SimulationConfig config = GuiSimulationSupport.createConfig(
+                    heightField.getText(),
+                    widthField.getText(),
+                    probabilityField.getText(),
+                    initialFiresField.getText(),
+                    seedField.getText());
+            new ExperimentFrame(config).setVisible(true);
+        } catch (Exception exception) {
+            statusLabel.setText("Erreur : " + exception.getMessage());
+        }
     }
 
     private void startOrResume() {

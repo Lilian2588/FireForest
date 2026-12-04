@@ -1,5 +1,7 @@
 docs/questions.md
+docs/feature_ia_analyste_de_risques_multi_agent_langgraph.md
 /target/
+/parametersConfig.local.json
 lib
 *.class
 *.log
